@@ -61,6 +61,7 @@ With no brand, don't reach for stock blue on grey. Choose a hue you can justify 
 - Every action gets a visible response. Cover loading, empty, error and success for anything that fetches or saves.
 - Use semantic HTML: `button`, `a`, `label`, `input`, `nav`. A clickable `div` can't be reached by keyboard.
 - Button text names the result: "Save changes", not "Submit". Don't repeat what the heading already says.
+- A headline must be true when read alone, because many people read nothing else. "Nothing to read" beside an unread mail is wrong even if the line below explains it. Say "No mail selected".
 - Icons without a label need a tooltip and an accessible name. Keep one icon family per area.
 
 ## 6. Don't manipulate

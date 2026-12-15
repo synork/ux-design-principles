@@ -69,7 +69,7 @@ Read the section you need.
 - Show stages as a timeline with the current one marked, and a way to reach a person.
 
 ## Empty, error and permission
-- Empty: what goes here, why it's empty, one action. A first-time empty screen differs from "all done" and from "no matches".
+- Empty: what goes here, why it's empty, one action. Four cases need four different headlines: first use, all done, no matches, and nothing selected. In a list-and-detail layout, the empty detail pane is "nothing selected", so don't word it as if the list were empty.
 - Error: what happened, whether their work is safe, what to do next.
 - Ask for a permission when the feature needs it, after saying why.
 
