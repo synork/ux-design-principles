@@ -5,7 +5,7 @@ A skill for Claude that helps it design, build and review product UI: app screen
 AI-made screens often look tidy but generic, because nothing was decided and nothing was measured. This skill adds three things:
 
 1. **Ask and decide first.** Up to three questions that would change the design, then who is using it, what it must answer, the one idea behind it, and what to cut.
-2. **Learn from examples.** 34 screens, as HTML and photos, sorted into good and bad by a person who wasn't told which were expected to win.
+2. **Learn from examples.** 46 screens, as HTML and photos, sorted into good and bad by a person who wasn't told which were expected to win.
 3. **Look and measure after.** Scripts photograph the page and check contrast, tap sizes, labels, focus, and covered or cut-off content, so Claude doesn't have to estimate them.
 
 | Good | Bad |
@@ -80,9 +80,9 @@ The audit finds only what can be measured. It can't judge wording, hierarchy or 
 
 ## The examples
 
-`examples/good` and `examples/bad` hold 21 and 13 screens, and `references/examples.md` says what to learn from each. Claude is told to borrow the decision, never the look.
+`examples/good` and `examples/bad` hold 28 and 18 screens, and `references/examples.md` says what to learn from each. Claude is told to borrow the decision, never the look.
 
-They are one person's taste. To make the skill yours, move files between the two folders, add your own, and edit `references/examples.md` to match.
+They are one person's taste, and explaining it is hard: when we guessed the last 18 picks in advance, we got 9 right. The photos are more reliable than our explanations. To make the skill yours, move files between the two folders, add your own, and edit `references/examples.md` to match.
 
 ## What's inside
 
@@ -92,7 +92,7 @@ They are one person's taste. To make the skill yours, move files between the two
 | `references/tokens.md` | Every number: contrast, color, type, spacing, targets, timing |
 | `references/interaction.md` | States, saving and loading, menus, keyboard, motion |
 | `references/patterns.md` | Advice by screen type, from forms to payments |
-| `references/examples.md`, `examples/` | 34 sorted screens and what to learn from them |
+| `references/examples.md`, `examples/` | 46 sorted screens and what to learn from them |
 | `references/sources.md` | Where the rules come from, and what was left out |
 | `scripts/` | The palette generator and the page audit |
 | `evals/` | 9 test cases and 20 trigger prompts |

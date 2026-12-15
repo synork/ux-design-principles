@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>bot</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+body{width:1280px;height:800px;overflow:hidden}
+body{background:#fff;color:#17181c;font:400 16px/1.4 'DM Sans',system-ui,sans-serif;display:grid;grid-template-columns:76px 230px 1fr 400px}
+.sv{background:#17181c;padding:20px 14px;display:grid;gap:12px;align-content:start}
+nav{background:#f2f2f5;padding:22px 12px}
+nav p{display:flex;gap:12px;padding:11px 12px;border-radius:8px;align-items:center}
+nav .o{background:#d9ded4;font-weight:600}
+main{padding:30px 34px}
+h1{font-size:30px;letter-spacing:-.02em}
+.m{color:#5c5f68}
+label{display:block;font-weight:600;margin:24px 0 8px}
+.i{border:1px solid #858994;border-radius:8px;padding:13px 14px;min-height:50px}
+.c{display:flex;gap:10px}
+.c i{width:44px;height:44px;border-radius:50%}
+.c i:first-child{box-shadow:0 0 0 3px #fff,0 0 0 6px #17181c}
+button{height:50px;border-radius:8px;border:0;background:#2f6b3f;color:#fff;font-weight:600;padding:0 26px;font-size:16px}
+aside{background:#313338;color:#f1f1f3;padding:30px 24px}
+.e{background:#26272b;border-left:5px solid #7fbf6a;border-radius:6px;padding:18px;margin-top:8px}
+.e b{font-size:19px}
+</style><div class="sv"><span style="width:48px;height:48px;border-radius:50%;background:#c5d9b8;color:#1a1a1a;display:grid;place-items:center;font-weight:600;flex:none;font-size:20px">P</span><span style="width:48px;height:48px;border-radius:50%;background:#f3c6b4;color:#1a1a1a;display:grid;place-items:center;font-weight:600;flex:none;font-size:20px">K</span><span style="width:48px;height:48px;border-radius:50%;background:#c9cfe9;color:#1a1a1a;display:grid;place-items:center;font-weight:600;flex:none;font-size:20px">M</span><span style="width:48px;height:48px;border-radius:50%;border:2px solid #8f919a;color:#fff;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+<nav><p style="font-size:18px"><b>Pixel Garden</b></p>
+<p class="o"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6"/></svg><span>Welcome</span></p>
+<p class=""><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Spam filter</span></p>
+<p class=""><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Tickets</span><b>2</b></p>
+<p class=""><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M12 20L4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/></svg><span>Server pet</span></p>
+<p class=""><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Music</span></p>
+<p class=""><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg><span>Settings</span></p>
+</nav>
+<main><div style="display:flex;justify-content:space-between;align-items:center"><h1>Welcome message</h1>
+<span role="img" aria-label="on" style="width:54px;height:32px;border-radius:16px;background:#2f6b3f;position:relative;flex:none"><i style="position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#fff"></i></span></div>
+<p class="m">Sent when someone joins.</p>
+<label>Channel</label><div class="i" style="display:flex;justify-content:space-between"># lobby <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></div>
+<label>Title</label><div class="i">Welcome, {name}!</div>
+<label>Message</label><div class="i" style="min-height:120px">You’re member number {count}. Read #rules first, then say hi in #chat. The fox is called Biscuit.</div>
+<label>Colour</label><div class="c"><i style="background:#7fbf6a"></i><i style="background:#f2b84b"></i><i style="background:#e2573b"></i><i style="background:#5b8def"></i></div>
+<div style="margin-top:32px;display:flex;gap:10px"><button>Save</button>
+<button style="background:none;border:1px solid #858994;color:inherit">Send me a test</button>
+</div>
+</main>
+<aside><b style="font-size:18px">What people will see</b><p style="color:#b9bbc2;margin-top:26px"># lobby</p>
+<div style="display:flex;gap:12px;margin-top:16px"><span style="width:44px;height:44px;border-radius:50%;background:#7fbf6a;color:#1a1a1a;display:grid;place-items:center;font-weight:600;flex:none;font-size:18px">B</span><div><b>Biscuit Bot</b> <span style="color:#b9bbc2;font-size:14px">today at 19:41</span><div class="e"><b>Welcome, Nils!</b><p style="margin-top:8px">You’re member number 2,141. Read #rules first, then say hi in #chat. The fox is called Biscuit.</p>
+</div>
+</div>
+</div>
+</aside>

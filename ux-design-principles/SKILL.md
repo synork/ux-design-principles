@@ -42,11 +42,13 @@ If the request is small, such as one button, skip to the rules that apply.
 
 Emphasis is the difference between a thing and its neighbours, so it comes mostly from quieting the neighbours.
 
-- **Plain is not the goal.** The commonest reason a tidy screen was rejected was "boring": equal rows, equal cards or three equal numbers on white or grey. Decide what the eye hits first and make it win clearly, often three times the size of anything else.
+- **Plain is not the goal.** The commonest reason a tidy screen was rejected was "boring": equal rows, equal cards or three equal numbers on white or grey. Decide what the eye hits first and make it win clearly, by size, by colour or by being the only picture.
 - **Match the form to the visit.**
-  - *A glance for one answer* (next bus, after a run, is it broken, how much): the answer is the screen. Let one real colour fill the ground and put the action under it.
-  - *A familiar tool* (chat, shop, photos, calendar): keep the layout people know, do it cleanly, and let real content and pictures carry it.
+  - *A glance on a phone for one answer* (next bus, after a run): the answer is the screen. One real colour can fill the ground, with the action under it.
+  - *A computer* is not a big phone. One giant number or sentence on a colour usually lost there. Use the width for the thing itself: the map, the pages, the preview of what is being edited, the next item in reach.
+  - *A familiar tool* (chat, shop, photos, notes, music): keep the layout people know, do it cleanly, and let real content carry it.
   - *Working through a list* (invoices, support, errors): group by what to do next, light up only what is wrong, and offer the next step there.
+- **Give people something real to look at** where the subject has it: the cover, the photo, the map, a live preview. Never a decorative stand-in.
 - Use content a real person would write. Names, sentences and sums that add up make a screen feel real, and placeholder text hides its problems.
 - One filled primary action per view or pane. Secondary actions are outlined, text or icon.
 - Default and off values stay grey. Only what changed, needs attention or is selected gets colour.

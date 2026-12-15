@@ -1,6 +1,6 @@
 # Where the rules come from
 
-For maintainers. Not needed while designing. The rules are distilled from 31 design videos (numbers below), real builds with earlier versions, one person's sorting of 56 screens, and WCAG 2.2.
+For maintainers. Not needed while designing. The rules are distilled from 31 design videos (numbers below), real builds with earlier versions, one person's sorting of 74 screens, and WCAG 2.2.
 
 | Part of the skill | Videos |
 |---|---|
@@ -40,5 +40,5 @@ Videos 11, 16, 21 and 22 gave little to act on: company stories, marketing pages
 
 - The "do the screens agree", "is it covered" and "where am I" checks: an earlier version produced a mail app that failed all three.
 - Asking first, showing the whole main thing, changing the control instead of shrinking it, looking at the page before claiming a fix, and the rules for honest demos: three more real builds (a notes app, a clickable version of it, and a light controller with and without the skill). In those, Claude skipped the reference files, never opened its own page, and wrongly said that all 15 steps fitted.
-- "Plain is not the goal", matching the form to the visit, and the list of generated-looking signs: 56 screens sorted by one person, see `examples.md`. The marks are theirs and the reasons are mostly ours, so treat these as the least certain rules here. After the first 24 screens we guessed that loud ones were rejected for being loud. The next 32 proved that wrong: two of the loudest were picked as good.
+- "Plain is not the goal", matching the form to the visit, and the list of generated-looking signs: 74 screens sorted by one person, see `examples.md`. The marks are theirs and the reasons are mostly ours, so treat these as the least certain rules here. After the first 24 screens we guessed that loud ones were rejected for being loud. The next 32 proved that wrong: two of the loudest were picked as good. Then we guessed all of the last 18 in advance and got 9 right, so the claim that one big answer on a colour wins was cut back to phones.
 - Contrast minimums, semantic controls, outline focus, reduced motion and target sizes: WCAG 2.2 and common platform guidance.
