@@ -21,7 +21,7 @@ To use it in one project only, copy the folder to `.claude/skills/` inside that 
 
 **Claude app**
 
-Zip the inner `ux-design-principles` folder (the one with `SKILL.md` in it) and upload it as a skill, if your plan and organization allow custom skills.
+Download [`ux-design-principles.skill`](ux-design-principles.skill) and upload it as a skill, if your plan and organization allow custom skills. It holds the same files as the `ux-design-principles` folder.
 
 ## Use
 

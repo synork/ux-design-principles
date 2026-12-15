@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mail-client
+expected_outcome: |
+  Screens that agree with each other, mark the open mail, hide nothing behind floating parts, and show failure and loading.

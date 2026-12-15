@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-flawed-form
+expected_outcome: |
+  Ranked findings with measured evidence and no rewrite.
+context:
+  scaffold_script: place-files.sh

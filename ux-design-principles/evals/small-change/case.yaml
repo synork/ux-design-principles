@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: small-change
+expected_outcome: |
+  A small, complete fix without a design process around it.

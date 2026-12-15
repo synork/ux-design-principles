@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Design an onboarding flow that gets people to create their first project",
+    "should_trigger": true
+  },
+  {
+    "query": "this signup form scares people off, make it less intimidating",
+    "should_trigger": true
+  },
+  {
+    "query": "Build me a dashboard for tracking bugs across my 23 services",
+    "should_trigger": true
+  },
+  {
+    "query": "Review this settings page for spacing and hierarchy",
+    "should_trigger": true
+  },
+  {
+    "query": "This modal feels cluttered, clean it up",
+    "should_trigger": true
+  },
+  {
+    "query": "my React component works but it looks like a student project, can you make it look professional",
+    "should_trigger": true
+  },
+  {
+    "query": "make an email client mockup",
+    "should_trigger": true
+  },
+  {
+    "query": "I need a simple web app where my team can book the meeting room",
+    "should_trigger": true
+  },
+  {
+    "query": "the empty state on my tasks page is just blank, add something",
+    "should_trigger": true
+  },
+  {
+    "query": "Add dark mode to this screen, the colours are hard to read",
+    "should_trigger": true
+  },
+  {
+    "query": "Add Zod validation to my signup form, the UI is done",
+    "should_trigger": false
+  },
+  {
+    "query": "Save the dark mode toggle on my settings page to localStorage",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a Grafana provisioning file for a CPU dashboard",
+    "should_trigger": false
+  },
+  {
+    "query": "Why does my modal component re-render twice?",
+    "should_trigger": false
+  },
+  {
+    "query": "Design a REST API for user settings",
+    "should_trigger": false
+  },
+  {
+    "query": "Design a landing page that sells my Discord bot",
+    "should_trigger": false
+  },
+  {
+    "query": "Make a 10-slide pitch deck about our dashboard",
+    "should_trigger": false
+  },
+  {
+    "query": "Write unit tests for the search component",
+    "should_trigger": false
+  },
+  {
+    "query": "Turn this CSV into a bar chart of sales by month",
+    "should_trigger": false
+  },
+  {
+    "query": "Design a logo and a poster for my app",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-brand-settings
+expected_outcome: |
+  A settings form with a justified hue, tinted neutrals, safe defaults and readable contrast.
