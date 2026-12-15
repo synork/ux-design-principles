@@ -138,6 +138,9 @@ def main():
         if ratio(t["accent"], t["surface"]) < 3:
             print(f"\n/* note, {mode}: the accent fill is under 3:1 on surface. Fine for a button with a text label; "
                   "use accent-text for links, icons and selected states. */")
+    if not a.brand and 225 <= a.hue % 360 <= 315:
+        print("\n/* note: blue and purple are what generated pages start from. Keep this hue only if you can "
+              "name something in the product that is this colour. */")
     if a.brand and abs((to_oklch(a.brand)[2] - SEMANTIC["danger"] + 180) % 360 - 180) < 25 and to_oklch(a.brand)[1] > .08:
         print("\n/* note: this brand is close to danger red. Give destructive actions an outline, an icon "
               "and a named label, and keep them away from the primary button. */")

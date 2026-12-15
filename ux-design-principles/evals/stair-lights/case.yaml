@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stair-lights
+expected_outcome: |
+  All 15 steps visible and usable on a phone, with controls that do what they say.

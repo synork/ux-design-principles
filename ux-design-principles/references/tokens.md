@@ -27,6 +27,8 @@ Generate it with `scripts/palette.py`. What the roles are for:
 
 `accent` is a fill and `accent-text` is for text. A bright brand yellow works as a fill with dark text and fails as a link.
 
+**A full-colour screen** uses `accent` as the ground and `on-accent` for all text on it. Keep secondary text the same colour rather than fading it, and check any second colour with `palette.py --check`.
+
 **Without a shell**, build it in OKLCH from one hue H:
 
 | Role | Light: L, C | Dark: L, C |

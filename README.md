@@ -2,10 +2,17 @@
 
 A skill for Claude that helps it design, build and review product UI: app screens, dashboards, forms, settings, onboarding, navigation and the states nobody draws.
 
-AI-made screens often look tidy but generic, because nothing was decided and nothing was measured. This skill does both:
+AI-made screens often look tidy but generic, because nothing was decided and nothing was measured. This skill adds three things:
 
-1. **Decide first.** Who is using the screen and where, what question it answers, the one idea behind it, and what to cut.
-2. **Measure after.** Scripts check contrast, tap sizes, labels, focus and covered content, so Claude doesn't have to estimate them.
+1. **Ask and decide first.** Up to three questions that would change the design, then who is using it, what it must answer, the one idea behind it, and what to cut.
+2. **Learn from examples.** 34 screens, as HTML and photos, sorted into good and bad by a person who wasn't told which were expected to win.
+3. **Look and measure after.** Scripts photograph the page and check contrast, tap sizes, labels, focus, and covered or cut-off content, so Claude doesn't have to estimate them.
+
+| Good | Bad |
+|---|---|
+| ![One huge number on yellow](ux-design-principles/examples/good/run.jpg) | ![A map and three equal numbers](ux-design-principles/examples/bad/run.jpg) |
+
+Both show the same run. The second was called "boring".
 
 ## Install
 
@@ -51,23 +58,31 @@ python3 scripts/palette.py --check "#78716c" "#f5f5f4"
 #78716c on #f5f5f4: 4.40  text FAIL (4.5)  control or focus pass (3.0)
 ```
 
-**Check a page.** Opens an HTML file or URL in a browser and lists what it finds.
+**Check a page.** Opens an HTML file or URL in the Chrome, Edge, Brave or Chromium you already have, saves a picture and lists what it finds. Nothing to install.
 
 ```bash
-pip install playwright && playwright install chromium
 python3 scripts/audit.py page.html --width 390
 python3 scripts/audit.py page.html --width 1280 --dark
+python3 scripts/audit.py page.html --click "#add"      # look at what opens
+python3 scripts/audit.py page.html --fits ".step"      # 9 of 15 ".step" are fully visible without scrolling
 ```
 
 ```
 [contrast] p.hint "Grey hint": #949494 on #ffffff is 3.03, needs 4.5
 [name] input "Email address": only a placeholder, no label
 [covered] div.row "More 11": hidden behind div.fab "Compose" even when scrolled to the end
+[target] button.step "Step 15" and 14 more: 358x40, needs 44x44 on touch
 ```
 
-No Playwright? Paste `scripts/audit.js` into the browser console on the page.
+No such browser? Paste `scripts/audit.js` into the browser console on the page.
 
 The audit finds only what can be measured. It can't judge wording, hierarchy or whether two screens agree, and a clean result doesn't prove a page is accessible.
+
+## The examples
+
+`examples/good` and `examples/bad` hold 21 and 13 screens, and `references/examples.md` says what to learn from each. Claude is told to borrow the decision, never the look.
+
+They are one person's taste. To make the skill yours, move files between the two folders, add your own, and edit `references/examples.md` to match.
 
 ## What's inside
 
@@ -77,9 +92,10 @@ The audit finds only what can be measured. It can't judge wording, hierarchy or 
 | `references/tokens.md` | Every number: contrast, color, type, spacing, targets, timing |
 | `references/interaction.md` | States, saving and loading, menus, keyboard, motion |
 | `references/patterns.md` | Advice by screen type, from forms to payments |
+| `references/examples.md`, `examples/` | 34 sorted screens and what to learn from them |
 | `references/sources.md` | Where the rules come from, and what was left out |
 | `scripts/` | The palette generator and the page audit |
-| `evals/` | 7 test cases and 20 trigger prompts |
+| `evals/` | 9 test cases and 20 trigger prompts |
 
 ## Test it
 
@@ -91,7 +107,7 @@ claude plugin eval . --allow-tools Write,Edit,Bash --scaffold
 
 It runs each case with and without the skill and reports the difference. These are real model runs on your own account.
 
-**Status:** the scripts have been tested. The test cases have not been run yet, so there is no measured proof so far that the skill improves Claude's output.
+**Status:** the scripts have been tested on Linux with Chrome, and not yet on macOS or Windows. The test cases have not been run yet, so there is no measured proof so far that the skill improves Claude's output.
 
 ## Sources
 

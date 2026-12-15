@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: glance-screen
+expected_outcome: |
+  One answer dominates the screen, in a look of its own.
