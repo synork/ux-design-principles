@@ -1,6 +1,6 @@
 # Examples
 
-Screens in `examples/good` and `examples/bad`, each as a photo (`.jpg`) and the HTML behind it. One person sorted 74 unlabelled screens without being told which were expected to win. 28 were called good, all of them are here. Of the 45 called bad, 18 are here: the ones that teach something next to a good one, plus the typical generated look.
+Screens in `examples/good` and `examples/bad`, each as a photo (`.jpg`) and the HTML behind it. One person sorted 74 unlabelled screens without being told which were expected to win. 28 were called good, all of them are here. Of the 45 called bad, 19 are here: the ones that teach something next to a good one, plus the typical generated look.
 
 **How far to trust this.** It is one person's taste, and they said themselves that they can be wrong. It outranks your own first idea, and it ranks below the user's request, their brand, and anything measured. The marks are theirs. Where they gave a reason it is in quotes. Every other explanation is our reading, and **our reading is weak**: after 56 screens we wrote down a guess for each of the next 18, and 9 were right, no better than a coin. So trust the photos more than the explanations.
 
@@ -37,6 +37,17 @@ A departures board or a track list is not wrong in itself. Each lost to another 
 - **Something real to look at.** Of 12 desktop and tablet screens built around pictures, maps or covers, 8 were good. Of the 31 without, 6 were.
 - **A phone screen blown up doesn't work.** One giant number or sentence on a colour won on phones (`run`, `transit`, `parcel`). On a computer the same idea lost for mail, calendar, files, notes, the bot and the server, and won once (`support`).
 
+## A hard one that worked: mail
+
+`good/mail` was made later, by Claude Code with this skill and a real brief, after both of our own mail screens had been rejected (`bad/mail` is one of them). The same person saw it knowing what it was, and called it great. `mail.html` is clickable: open a mail, reply, use the menus. `mail-phone.jpg` shows it on a phone.
+
+- **One idea carries it:** the window takes the colour of the person whose mail is open, and their row in the list flows into it. The colour says who you are reading, so it isn't decoration.
+- **The layout is the familiar one.** Folders, list, mail. Only the idea is new.
+- While replying, the list shrinks to faces, so the mail and the answer sit side by side.
+- The sent mail that fails says so and keeps the text.
+
+The colour-per-person idea belongs to this app. Find the one that belongs to yours.
+
 ## Good, both versions
 
 | Kind | Files | Why they probably work |
@@ -62,4 +73,4 @@ Of the 12 screens made in this style, 11 were rejected.
 
 ## Not solved yet
 
-Every version of these was rejected, so there is no good example. Take extra care, ask the user what they like, and don't treat your first idea as safe: **heating controls** (4 tries), **server backups** (4), **a search with no results** (4), **today's weather** (2), **a monthly budget** (2), **mail on a computer** (2), **a week calendar** (2), **a server overview** (2). Most are working tools without pictures. A large number on a full colour was tried for heating and weather and lost, so that alone is not the answer.
+Every version of these was rejected, so there is no good example. Take extra care, ask the user what they like, and don't treat your first idea as safe: **heating controls** (4 tries), **server backups** (4), **a search with no results** (4), **today's weather** (2), **a monthly budget** (2), **a week calendar** (2), **a server overview** (2). Most are working tools without pictures. A large number on a full colour was tried for heating and weather and lost, so that alone is not the answer.

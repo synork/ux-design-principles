@@ -112,8 +112,10 @@
       const out = seen(e.parentElement), fill = ratio(seen(e), out);
       const edge = ["Top", "Right", "Bottom", "Left"].filter(k => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== "none").map(k => ratio(mix(rgba(s[`border${k}Color`]), out, rgba(s[`border${k}Color`])[3]), out));
       const r = Math.max(fill, ...edge);
-      const wrapped = e.parentElement && !edge.length && parseFloat(getComputedStyle(e.parentElement).borderTopWidth) > 0;
-      if (r < 3 && !wrapped) add("border", e, `the field's edge is ${r.toFixed(2)} against what is around it, needs 3`);
+      const ps = getComputedStyle(e.parentElement), wrapped = !edge.length && ["Top", "Bottom"].some(k => parseFloat(ps[`border${k}Width`]) > 0);
+      const page = e.tagName === "TEXTAREA" && !edge.length && e.clientHeight >= 150; // a writing surface, as in a mail app
+      if (r < 3 && page) notes.push(`${where(e)} has no edge. Fine if it fills a sheet people write on, not inside a form.`);
+      else if (r < 3 && !wrapped) add("border", e, `the field's edge is ${r.toFixed(2)} against what is around it, needs 3`);
     }
   }
 
@@ -128,8 +130,9 @@
     e.focus({ preventScroll: true, focusVisible: true }); if (document.activeElement !== e) continue;
     const b = look(e), d = k => b.some((x, i) => x[k] !== a[i]?.[k]);
     if (!d("o") && !d("sh") && !d("rest")) add("focus", e, "nothing changes when it gets focus");
-    else if (!d("o") && d("sh") && !d("rest")) shadowOnly++;
     const s = getComputedStyle(e);
+    // a transparent outline is invisible here but drawn in high-contrast mode
+    if (!d("o") && d("sh") && !d("rest") && (s.outlineStyle === "none" || !parseFloat(s.outlineWidth))) shadowOnly++;
     if (d("o") && s.outlineStyle !== "auto" && s.outlineStyle !== "none" && !overImage(e.parentElement)) {
       const g = seen(e.parentElement), r = ratio(mix(rgba(s.outlineColor), g, rgba(s.outlineColor)[3]), g);
       if (r < 3) add("focus", e, `focus ring is ${r.toFixed(2)} against its background, needs 3`);
