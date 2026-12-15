@@ -1,0 +1,16 @@
+{
+  "skill": "ux-design-principles",
+  "test_cases": [
+    {"input": "Design an onboarding flow that gets users to create their first project", "should_trigger": true},
+    {"input": "Make this signup form less intimidating and reduce drop-off", "should_trigger": true},
+    {"input": "Build a clean dashboard for tracking issues with good hierarchy", "should_trigger": true},
+    {"input": "Review this settings page for spacing and visual hierarchy", "should_trigger": true},
+    {"input": "This modal feels cluttered, clean it up", "should_trigger": true},
+    {"input": "Add Zod validation to my signup form", "should_trigger": false},
+    {"input": "Save the dark mode toggle on my settings page to localStorage", "should_trigger": false},
+    {"input": "Build a Grafana dashboard for CPU usage", "should_trigger": false},
+    {"input": "Design a landing page for my app", "should_trigger": false},
+    {"input": "Fix this CSS bug where the button is not centered", "should_trigger": false},
+    {"input": "Design a REST API for user authentication", "should_trigger": false}
+  ]
+}
