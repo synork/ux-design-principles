@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Heating</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&amp;display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+b,strong,h1,h2,h3,th{font-weight:600}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;text-align:left;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:2px}
+body{width:390px;height:844px;overflow:hidden;font-family:'Onest',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{--focus:#2a1710;background:#fbf5ec;color:#2a1710;font-variant-numeric:normal;font-size:15px;line-height:1.4;padding:64px 16px 24px;display:flex;flex-direction:column}
+h1{font-size:24px;line-height:1.2;letter-spacing:-.02em}
+.m{color:#6d5447}
+.plan{position:relative;width:358px;height:392px;margin:22px 0 24px;background:#4a332a;flex:none}
+.plan i,.plan u{position:absolute}.plan i{background:#cfe3ea}.plan u{background:#e9dcc8}
+.r{position:absolute;padding:14px 12px;display:flex;flex-direction:column;align-items:flex-start}
+.r svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#2a1710}
+.f{stroke-width:1.5;opacity:.22}.rad{stroke-width:2.5;opacity:.45}.hot .rad{stroke:#a82a06;opacity:1}
+.r b,.r span{position:relative}.r span{font-size:24px;line-height:1.2;letter-spacing:-.02em}
+.r[aria-pressed=true]{box-shadow:inset 0 0 0 4px #2a1710}
+.r:focus-visible{z-index:1;outline:3px solid #fff;outline-offset:-7px}
+.c{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.l{display:flex;justify-content:space-between;align-items:baseline}.l b{font-size:17px}
+#to{font-size:56px;line-height:1;letter-spacing:-.04em;font-weight:600;text-align:center}
+.s{width:56px;height:56px;border-radius:28px;background:#2a1710;color:#fff;display:grid;place-items:center}
+.s:active{transform:translateY(1px)}
+.u{display:flex;gap:8px;margin-top:30px}
+.u button{flex:1;height:48px;border-radius:10px;border:1px solid #8f776a;text-align:center}
+.u [aria-pressed=true]{background:#2a1710;border-color:#2a1710;color:#fff;font-weight:600}
+</style><h1 id="h">The living room is warming up</h1>
+<p class="m" id="p">The other five are as warm as you asked.</p>
+<div class="plan" role="group" aria-label="Floor plan. Pick a room"><i style="left:56px;top:0px;width:90px;height:6px"></i><i style="left:254px;top:0px;width:54px;height:6px"></i><i style="left:352px;top:138px;width:6px;height:44px"></i><i style="left:0px;top:258px;width:6px;height:80px"></i><i style="left:352px;top:258px;width:6px;height:60px"></i><u style="left:180px;top:202px;width:34px;height:6px"></u><u style="left:220px;top:60px;width:6px;height:34px"></u><u style="left:220px;top:136px;width:6px;height:34px"></u><u style="left:166px;top:224px;width:6px;height:34px"></u><u style="left:248px;top:224px;width:6px;height:34px"></u><u style="left:190px;top:386px;width:40px;height:6px"></u><button class="r hot" id="living" aria-pressed="true" style="left:6px;top:6px;width:214px;height:196px;background:#f5924f"><svg viewBox="0 0 214 196" aria-hidden="true"><g class="f"><path d="M96 168h104v-44h-14v28h-76v-28H96zM110 138h76M124 92h50v22h-50zM16 120h14v52H16z"/></g><g class="rad"><path d="M50 0v8"/><path d="M56 0v8"/><path d="M62 0v8"/><path d="M68 0v8"/><path d="M74 0v8"/><path d="M80 0v8"/><path d="M86 0v8"/><path d="M92 0v8"/><path d="M98 0v8"/><path d="M104 0v8"/><path d="M110 0v8"/><path d="M116 0v8"/><path d="M122 0v8"/><path d="M128 0v8"/><path d="M134 0v8"/><path d="M140 0v8"/></g></svg><b>Living room</b><span>20.5°</span></button><button class="r" id="kitchen" aria-pressed="false" style="left:226px;top:6px;width:126px;height:108px;background:#f6d9ad"><svg viewBox="0 0 126 108" aria-hidden="true"><g class="f"><path d="M96 8h22v92H96M96 38h22M96 66h22M107 18a5 5 0 1 0 .1 0M107 46a5 5 0 1 0 .1 0"/></g><g class="rad"><path d="M28 0v8"/><path d="M34 0v8"/><path d="M40 0v8"/><path d="M46 0v8"/><path d="M52 0v8"/><path d="M58 0v8"/><path d="M64 0v8"/><path d="M70 0v8"/><path d="M76 0v8"/><path d="M82 0v8"/></g></svg><b>Kitchen</b><span>21°</span></button><button class="r" id="study" aria-pressed="false" style="left:226px;top:120px;width:126px;height:82px;background:#e6dfcf"><svg viewBox="0 0 126 82" aria-hidden="true"><g class="f"><path d="M58 54h58v20H58zM80 42h14v10H80z"/></g><g class="rad"><path d="M118 18h8"/><path d="M118 24h8"/><path d="M118 30h8"/><path d="M118 36h8"/><path d="M118 42h8"/><path d="M118 48h8"/><path d="M118 54h8"/><path d="M118 60h8"/></g></svg><b>Study</b><span>19°</span></button><button class="r" id="bedroom" aria-pressed="false" style="left:6px;top:208px;width:160px;height:178px;background:#d5dcd8"><svg viewBox="0 0 160 178" aria-hidden="true"><g class="f"><path d="M34 86h92v82H34zM34 110h92M42 92h34v13H42zM84 92h34v13H84z"/></g><g class="rad"><path d="M0 50h8"/><path d="M0 56h8"/><path d="M0 62h8"/><path d="M0 68h8"/><path d="M0 74h8"/><path d="M0 80h8"/><path d="M0 86h8"/><path d="M0 92h8"/><path d="M0 98h8"/><path d="M0 104h8"/><path d="M0 110h8"/><path d="M0 116h8"/><path d="M0 122h8"/><path d="M0 128h8"/></g></svg><b>Bedroom</b><span>18°</span></button><button class="r" id="hall" aria-pressed="false" style="left:172px;top:208px;width:76px;height:178px;background:#d5dcd8"><svg viewBox="0 0 76 178" aria-hidden="true"><g class="f"><path d="M22 150h32v20H22z"/></g><g class="rad"><path d="M20 170v8"/><path d="M26 170v8"/><path d="M32 170v8"/><path d="M38 170v8"/><path d="M44 170v8"/><path d="M50 170v8"/><path d="M56 170v8"/></g></svg><b>Hall</b><span>18°</span></button><button class="r" id="bath" aria-pressed="false" style="left:254px;top:208px;width:98px;height:178px;background:#f7cd98"><svg viewBox="0 0 98 178" aria-hidden="true"><g class="f"><path d="M14 98h34v70H14zM21 106h20v54H21zM66 144h20v24H66zM68 104h18v18H68z"/></g><g class="rad"><path d="M90 50h8"/><path d="M90 56h8"/><path d="M90 62h8"/><path d="M90 68h8"/><path d="M90 74h8"/><path d="M90 80h8"/><path d="M90 86h8"/><path d="M90 92h8"/><path d="M90 98h8"/><path d="M90 104h8"/><path d="M90 110h8"/></g></svg><b>Bathroom</b><span>22°</span></button></div>
+<div class="l"><b id="n">Living room</b><span class="m" id="w" role="status">Warm by 17:25</span></div>
+<div class="c"><button class="s" id="less" aria-label="Half a degree cooler"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="to">21.5°</output><button class="s" id="more" aria-label="Half a degree warmer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="u" role="group" aria-label="How long"><button aria-pressed="true">Until 22:00</button><button aria-pressed="false">Until I change it</button></div>
+<script>
+const rooms = {"living": {"name": "Living room", "now": 20.5, "to": 21.5}, "kitchen": {"name": "Kitchen", "now": 21, "to": 21}, "study": {"name": "Study", "now": 19, "to": 19}, "bedroom": {"name": "Bedroom", "now": 18, "to": 18}, "hall": {"name": "Hall", "now": 18, "to": 18}, "bath": {"name": "Bathroom", "now": 22, "to": 22}};
+let pick = "living";
+const $ = id => document.getElementById(id), deg = v => String(v) + "°";
+// 35 minutes for one degree; the clock in this picture says 16:50
+const ready = r => { const m = 16 * 60 + 50 + Math.round((r.to - r.now) * 35); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
+function draw() {
+  const r = rooms[pick], warming = Object.values(rooms).filter(x => x.to > x.now);
+  for (const k in rooms) { $(k).setAttribute("aria-pressed", k === pick); $(k).classList.toggle("hot", rooms[k].to > rooms[k].now); }
+  $("n").textContent = r.name; $("to").textContent = deg(r.to);
+  $("w").textContent = r.to > r.now ? "Warm by " + ready(r) : r.to < r.now ? "Cooling, " + deg(r.now) + " now" : "As warm as you asked";
+  $("h").textContent = !warming.length ? "Nothing is heating" : warming.length === 1 ? "The " + warming[0].name.toLowerCase() + " is warming up" : warming.length + " rooms are warming up";
+  $("p").textContent = (warming.length ? "The other " + ["none", "one is", "two are", "three are", "four are", "five are"][6 - warming.length] : "All six are") + " as warm as you asked.";
+}
+for (const k in rooms) $(k).onclick = () => { pick = k; draw(); };
+$("less").onclick = () => { rooms[pick].to = Math.max(5, rooms[pick].to - .5); draw(); };
+$("more").onclick = () => { rooms[pick].to = Math.min(25, rooms[pick].to + .5); draw(); };
+document.querySelectorAll(".u button").forEach(b => b.onclick = () => document.querySelectorAll(".u button").forEach(x => x.setAttribute("aria-pressed", x === b)));
+</script>
