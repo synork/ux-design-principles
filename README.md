@@ -5,8 +5,8 @@ A skill for Claude that helps it design, build and review product UI: app screen
 AI-made screens often look tidy but generic, because nothing was decided and nothing was measured. This skill adds three things:
 
 1. **Ask and decide first.** Up to three questions that would change the design, then who is using it, what it must answer, the one idea behind it, and what to cut.
-2. **Learn from examples.** 48 screens, as HTML and photos. A person sorted all but one of them into good and bad without being told which were expected to win.
-3. **Look and measure after.** Scripts photograph the page and check contrast, tap sizes, labels, focus, and covered or cut-off content, so Claude doesn't have to estimate them.
+2. **Learn from examples.** 48 screens, as HTML and photos. A person sorted all but one of them into good and bad without being told which were expected to win. Seven newer screens are waiting to be judged.
+3. **Look and measure after.** Scripts photograph the page and check contrast, tap sizes, labels, focus, and covered or cut-off content, so Claude doesn't have to estimate them. Then it walks through the whole app, because screens that each pass can still add up to a mess.
 
 | Good | Bad |
 |---|---|
@@ -65,6 +65,9 @@ python3 scripts/audit.py page.html --width 390
 python3 scripts/audit.py page.html --width 1280 --dark
 python3 scripts/audit.py page.html --click "#add"      # look at what opens
 python3 scripts/audit.py page.html --fits ".step"      # 9 of 15 ".step" are fully visible without scrolling
+python3 scripts/audit.py page.html --long              # words 40% longer, as in Hungarian or German
+python3 scripts/audit.py page.html --click "#add" --halfway   # freeze the animation halfway, then try reduced motion
+python3 scripts/audit.py URL --do "type #name Dóri" --do "click #next" --do "wait .inbox"   # several steps
 ```
 
 ```
@@ -74,13 +77,23 @@ python3 scripts/audit.py page.html --fits ".step"      # 9 of 15 ".step" are ful
 [target] button.step "Step 15" and 14 more: 358x40, needs 44x44 on touch
 ```
 
+It looks inside web components and same-site frames, and says so when something could not be measured or a font did not load. To dismiss a false alarm you checked, copy its line into `ux-audit-ok.txt` in the folder you run it from, with ` -- ` and the reason.
+
 No such browser? Paste `scripts/audit.js` into the browser console on the page.
+
+**See every screen at once.** Puts many pictures into one, so the odd one stands out.
+
+```bash
+python3 scripts/sheet.py shots/*.png --out all.png
+```
 
 The audit finds only what can be measured. It can't judge wording, hierarchy or whether two screens agree, and a clean result doesn't prove a page is accessible.
 
 ## The examples
 
 `examples/good` and `examples/bad` hold 29 and 19 screens, and `references/examples.md` says what to learn from each. Claude is told to borrow the decision, never the look.
+
+`examples/new` holds 7 more, for the kinds of screen where every earlier version was rejected: heating, backups, a search with no results, weather, a budget, a week calendar and a server overview. Claude made them, they pass the audit, and nobody has judged them yet.
 
 They are one person's taste, and explaining it is hard: when we guessed the last 18 picks in advance, we got 9 right. The photos are more reliable than our explanations. To make the skill yours, move files between the two folders, add your own, and edit `references/examples.md` to match.
 
@@ -92,9 +105,9 @@ They are one person's taste, and explaining it is hard: when we guessed the last
 | `references/tokens.md` | Every number: contrast, color, type, spacing, targets, timing |
 | `references/interaction.md` | States, saving and loading, menus, keyboard, motion |
 | `references/patterns.md` | Advice by screen type, from forms to payments |
-| `references/examples.md`, `examples/` | 48 sorted screens and what to learn from them |
+| `references/examples.md`, `examples/` | 48 sorted screens, 7 not judged yet, and what to learn from them |
 | `references/sources.md` | Where the rules come from, and what was left out |
-| `scripts/` | The palette generator and the page audit |
+| `scripts/` | The palette generator, the page audit and the picture sheet |
 | `evals/` | 9 test cases and 20 trigger prompts |
 
 ## Test it

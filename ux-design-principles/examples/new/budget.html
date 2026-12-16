@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Until payday</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+b,strong,h1,h2,h3,th{font-weight:600}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;text-align:left;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:2px}
+body{width:1180px;height:760px;overflow:hidden;font-family:'Hanken Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{--focus:#14302a;background:#f7f1e3;color:#14302a;font-size:16px;line-height:1.35;position:relative}
+header{position:absolute;left:40px;right:40px;top:34px;display:flex;align-items:flex-start;justify-content:space-between}
+h1{font-size:64px;line-height:1;letter-spacing:-.04em;margin-bottom:8px}
+.m{color:#4f645c}
+.sl{width:340px;padding-top:6px}
+.sl label{display:flex;justify-content:space-between;align-items:baseline}.sl output{font-size:24px;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:#14302a;cursor:pointer;margin:0}
+.sl p{display:flex;justify-content:space-between}
+#c{position:absolute;left:0;top:0;width:1180px;height:760px}
+.p{position:absolute;white-space:nowrap}
+.a{position:absolute;top:706px;transform:translateX(-50%);white-space:nowrap}
+.now{font-weight:600}
+.w{color:#fff}
+</style><svg id="c" viewBox="0 0 1180 760" aria-hidden="true"><path id="past" fill="#1d6a58"/><path id="next" fill="#9cc9b4"/><path id="less" fill="#d9532c"/><path d="M0 690H1180" stroke="#14302a" stroke-width="2"/><path id="nl" stroke="#14302a" stroke-width="2"/></svg>
+<header><div><h1 id="h">€298 left on payday</h1><p id="s">Payday is 10 January, 25 days away.</p></div>
+<div class="sl"><label for="r"><span>From now on, a day</span><output id="o" for="r">€20</output></label><input id="r" type="range" min="0" max="60" step="1" value="20"><p class="m"><span>Nothing</span><span>€60</span></p></div></header>
+<div id="t"></div>
+<script>
+// Day 0 is 10 December, when the last salary arrived. Day 31 is the next payday.
+const spent = [[0, 24], [1, 38], [2, 620, "Rent"], [3, 31], [4, 145, "Presents"], [5, 46], [6, 18]], start = 1940, today = 6;
+const bills = [[8, 64, "Electricity"], [11, 38, "Train home"], [18, 22, "Phone"], [23, 96, "Insurance"]];
+const X = d => d / 31 * 1180, Y = v => 690 - v / 1940 * 470, $ = id => document.getElementById(id), eur = v => "€" + Math.round(v).toLocaleString("en-GB");
+const day = d => d < 22 ? (10 + d) + " December" : (d - 21) + " January";
+function draw() {
+  const daily = +$("r").value; let v = start, past = "M0 690", next = "", zero = null; const tags = [], at = [];
+  for (let d = 0; d < 31; d++) {
+    const bill = (d <= today ? spent : bills).find(x => x[0] === d);
+    v -= (bill ? bill[1] : 0) + (d > today ? daily : 0); at[d] = v;
+    if (v < 0 && zero === null) zero = d;
+    const seg = `L${X(d)} ${Y(Math.max(v, 0))}L${X(d + 1)} ${Y(Math.max(v, 0))}`;
+    if (d <= today) past += seg; else next += seg;
+    if (bill && bill[2]) tags.push([d, v, bill]);
+  }
+  $("past").setAttribute("d", past + `L${X(today + 1)} 690z`);
+  $("next").setAttribute("d", `M${X(today + 1)} 690` + next + "L1180 690z");
+  $("less").setAttribute("d", zero === null ? "" : `M${X(zero)} 690V676H1180V690z`);
+  $("nl").setAttribute("d", `M${X(today + 1)} ${Y(at[today]) - 60}V690`);
+  $("h").textContent = zero === null ? eur(v) + " left on payday" : "Runs out on " + day(zero);
+  $("s").textContent = zero === null ? "Payday is 10 January, 25 days away." : eur(-v) + " short by payday on 10 January.";
+  $("o").textContent = "€" + daily; $("r").setAttribute("aria-valuetext", "€" + daily + " a day, " + $("h").textContent);
+  $("t").innerHTML = tags.map(([d, v, b]) => `<p class="p" style="left:${X(d) + 8}px;top:${Math.min(Y(Math.max(v, 0)), 676) - 50}px"><b>${b[2]}</b><br>${eur(b[1])}</p>`).join("")
+    + `<p class="p now" style="left:${X(today + 1) + 10}px;top:${Y(at[today]) - 62}px">Today, ${eur(at[today])}</p>`
+    + [[2.5, "12 Dec"], [8.5, "18 Dec"], [11.5, "21 Dec"], [18.5, "28 Dec"], [23.5, "2 Jan"], [30.1, "10 Jan"]].map(([d, s]) => `<span class="a m" style="left:${X(d)}px">${s}</span>`).join("");
+}
+$("r").oninput = draw; draw();
+</script>

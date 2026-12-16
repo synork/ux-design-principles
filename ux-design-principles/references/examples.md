@@ -1,6 +1,6 @@
 # Examples
 
-Screens in `examples/good` and `examples/bad`, each as a photo (`.jpg`) and the HTML behind it. One person sorted 74 unlabelled screens without being told which were expected to win. 28 were called good, all of them are here. Of the 45 called bad, 19 are here: the ones that teach something next to a good one, plus the typical generated look.
+Screens in `examples/good`, `examples/bad` and `examples/new`, each as a photo (`.jpg`) and the HTML behind it. One person sorted 74 unlabelled screens without being told which were expected to win. 28 were called good, all of them are here. Of the 45 called bad, 19 are here: the ones that teach something next to a good one, plus the typical generated look.
 
 **How far to trust this.** It is one person's taste, and they said themselves that they can be wrong. It outranks your own first idea, and it ranks below the user's request, their brand, and anything measured. The marks are theirs. Where they gave a reason it is in quotes. Every other explanation is our reading, and **our reading is weak**: after 56 screens we wrote down a guess for each of the next 18, and 9 were right, no better than a coin. So trust the photos more than the explanations.
 
@@ -9,7 +9,7 @@ Screens in `examples/good` and `examples/bad`, each as a photo (`.jpg`) and the 
 1. Open two or three photos: the closest kind of screen, and one of a different kind. For a pair, open both.
 2. Say in one line which **decision** you are taking, such as "one number carries the screen".
 3. Close them and design for your own product. Don't reuse the colours, the layout, the names or the sentences. If someone could place your screen beside the example and see a copy, start again.
-4. Open the HTML only to see how something was built. These are pictures of screens: some icons and rows are not real controls, so don't copy the markup into a working app.
+4. Open the HTML only to see how something was built. Most are pictures of screens: some icons and rows are not real controls, so don't copy the markup into a working app. The screens load their fonts from Google, so without internet trust the photo, not the HTML.
 
 ## Pairs: same app, same content, opposite result
 
@@ -71,6 +71,20 @@ The colour-per-person idea belongs to this app. Find the one that belongs to you
 
 Of the 12 screens made in this style, 11 were rejected.
 
-## Not solved yet
+## New, not judged yet
 
-Every version of these was rejected, so there is no good example. Take extra care, ask the user what they like, and don't treat your first idea as safe: **heating controls** (4 tries), **server backups** (4), **a search with no results** (4), **today's weather** (2), **a monthly budget** (2), **a week calendar** (2), **a server overview** (2). Most are working tools without pictures. A large number on a full colour was tried for heating and weather and lost, so that alone is not the answer.
+For these seven kinds, every earlier version was rejected: heating (4 tries), server backups (4), a search with no results (4), weather (2), a monthly budget (2), a week calendar (2) and a server overview (2). `examples/new` holds one new attempt at each, made by Claude. They pass the audit. **The person has not sorted them**, so they rank below `good`: borrow the idea, and ask the user what they like before leaning on one.
+
+| File | The idea |
+|---|---|
+| `heating` | The home is the control. Tap a room on the floor plan, warmer rooms look warmer, and only the one heating up is lit |
+| `weather` | The landscape is the forecast. The hill is the temperature through the day, and rain falls where it will rain |
+| `search-none` | Show the closest match large with the one thing that is off, then what giving up each wish would bring |
+| `backups` | Show what would be lost: the photos themselves, in a copy or in none |
+| `budget` | One falling line of money until payday, with the bills on it, and a slider that answers "what if" |
+| `week` | Today is wide and the other days are narrow. The next event says when to leave |
+| `servers` | The rack as it stands in the cupboard. One disk is lit, with the day it fills up and what to do |
+
+What they share: each draws the real thing (a home, a hill, photos, a rack) instead of cards about it, and lights one part of it. That follows from "something real to look at" above. Whether it works here is not known yet.
+
+When the person sorts them, move the ones they like to `good`, the rest to `bad`, and update this section.
